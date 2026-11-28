@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  CampusKey — SIGN-UP PAGE (visual prototype)
+  ----------------------------------------------------------------------------
+  * Works as plain HTML + CSS. Optional script.js (loaded below) only adds a
+    non-essential show/hide password toggle; no backend, no database.
+  * Nothing you type is sent, saved, checked, or authenticated.
+  * Fields use HTML5 hints (required, type="email", minlength) for usability,
+    NOT security. Real sign-up protection requires a backend (see README.md).
+
+  HOW TO OPEN LOCALLY
+    Double-click this file, or run:  open signup.html        (macOS)
+                                     start signup.html       (Windows)
+                                     xdg-open signup.html    (Linux)
+    Keep this file in the same folder as styles.css, login.html, dashboard.html.
+
+  DEMO FLOW (prototype only)
+    "Create account" links to login.html; it does NOT create an account.
+  ============================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport: responsive scaling on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CampusKey sign-up page — visual prototype. No accounts are created; a real backend is required for security.">
+  <title>Sign up · CampusKey</title>
+  <!-- One shared stylesheet for every page. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+
+  <!-- Skip link: lets keyboard users jump straight to the form. -->
+  <a class="skip-link" href="#signup-form">Skip to sign-up form</a>
+
+  <main class="auth-shell">
+
+    <!-- ================= LEFT: BRAND / MARKETING PANEL ================= -->
+    <section class="brand-panel" aria-labelledby="brand-title">
+      <a class="brand" href="signup.html">
+        <span class="brand-mark" aria-hidden="true">
+          <!-- Inline SVG icon: no external files, no JavaScript. -->
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 3 4.5 6v5.2c0 4.6 3.2 8.9 7.5 9.8 4.3-.9 7.5-5.2 7.5-9.8V6L12 3Z"/>
+            <path d="m8.8 12 2.1 2.1 4.3-4.3"/>
+          </svg>
+        </span>
+        <span class="brand-name">CampusKey</span>
+      </a>
+
+      <div class="brand-copy">
+        <p class="eyebrow eyebrow--light">Student project · HTML &amp; CSS</p>
+        <h1 id="brand-title">Start your semester with one simple key.</h1>
+        <p class="brand-lede">
+          A clean sign-up screen you can restyle. This is a visual prototype —
+          no accounts are created and no passwords are checked.
+        </p>
+
+        <ul class="feature-list">
+          <li>
+            <span class="check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>
+            </span>
+            Clear labels, helpful placeholders, and example messages
+          </li>
+          <li>
+            <span class="check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>
+            </span>
+            Responsive layout for phones and computers
+          </li>
+          <li>
+            <span class="check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>
+            </span>
+            Real security needs a backend — see the README
+          </li>
+        </ul>
+      </div>
+
+      <!-- Decorative sample preview. Hidden from screen readers. -->
+      <div class="brand-preview" aria-hidden="true">
+        <div class="preview-head"><strong>Today at a glance</strong><span>Sample</span></div>
+        <div class="preview-row">
+          <span class="preview-date">12<br>MON</span>
+          <div class="preview-copy"><strong>Data Structures</strong><span>9:00 AM · Room 204</span></div>
+          <span class="preview-status">Now</span>
+        </div>
+        <div class="preview-row">
+          <span class="preview-date">13<br>TUE</span>
+          <div class="preview-copy"><strong>Design Studio</strong><span>11:30 AM · Lab 3</span></div>
+          <span class="preview-status preview-status--quiet">Next</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RIGHT: SIGN-UP FORM PANEL ===================== -->
+    <section class="form-panel" aria-labelledby="signup-title">
+      <div class="form-card">
+        <p class="eyebrow">Account access</p>
+        <h2 id="signup-title">Create your account</h2>
+        <p class="form-intro">
+          Tell us your name, email, and a password. (Prototype only — nothing
+          is saved or verified.)
+        </p>
+
+        <!-- --------------------------------------------------------------
+             EXAMPLE MESSAGE AREAS
+             In a real app these would appear after server validation.
+             Here they are static previews of the success/error styling.
+             Collapsible with plain HTML <details> — no JavaScript.
+        --------------------------------------------------------------- -->
+        <details class="example-box">
+          <summary>Preview example success and error messages</summary>
+
+          <!-- Example SUCCESS message (styling only). -->
+          <div class="message message--success" role="status">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.3 2.3 4.7-4.7"/>
+            </svg>
+            <div><strong>Example success</strong><p>Account created. You can now log in. (Not real in this prototype.)</p></div>
+          </div>
+
+          <!-- Example ERROR message (styling only). -->
+          <div class="message message--error" role="alert">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/>
+            </svg>
+            <div>
+              <strong>Example error</strong>
+              <ul class="error-list">
+                <li>Please enter a valid email address.</li>
+                <li>Password must be at least 8 characters.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Example INFO message (styling only). -->
+          <div class="message message--info" role="status">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>
+            </svg>
+            <div><p>Example info: check your inbox to confirm your email. (Not real in this prototype.)</p></div>
+          </div>
+        </details>
+
+        <!-- ============================= FORM =============================
+             NOTE FOR STUDENTS
+             * Every input has a <label for="..."> matching its id.
+             * placeholder shows a hint; it is NOT a replacement for a label.
+             * autocomplete helps browsers fill fields correctly.
+             * required / type="email" / minlength are usability aids, NOT security.
+             * This form is a visual prototype. In a real project it would be:
+                 <form action="/signup" method="post"> ... </form>
+               and a server would validate input, hash passwords, store the
+               user, and protect against CSRF. See README.md.
+             * The "Create account" control below is a LINK for demo
+               navigation, not a real submit button.
+        ================================================================== -->
+        <form class="auth-form" id="signup-form" aria-label="Sign-up form (visual prototype)">
+
+          <!-- Field 1: full name -->
+          <div class="field">
+            <label for="full-name">Full name</label>
+            <input
+              id="full-name"
+              name="name"
+              type="text"
+              placeholder="Alex Morgan"
+              autocomplete="name"
+              maxlength="80"
+              required>
+          </div>
+
+          <!-- Field 2: email -->
+          <div class="field">
+            <label for="signup-email">Email</label>
+            <input
+              id="signup-email"
+              name="email"
+              type="email"
+              placeholder="alex@example.com"
+              autocomplete="email"
+              inputmode="email"
+              maxlength="254"
+              aria-describedby="signup-email-hint"
+              required>
+            <p class="field-hint" id="signup-email-hint">We'll use this address to sign you in.</p>
+          </div>
+
+          <!-- Field 3: password -->
+          <div class="field">
+            <label for="signup-password">
+              Password
+              <span class="label-note">8+ characters</span>
+            </label>
+            <input
+              id="signup-password"
+              name="password"
+              type="password"
+              placeholder="Create a strong password"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="128"
+              aria-describedby="signup-password-hint"
+              required>
+            <p class="field-hint" id="signup-password-hint">
+              Use a unique password. A real site would hash it before storage.
+            </p>
+          </div>
+
+          <!-- Demo navigation link styled like a button (NOT a real submit). -->
+          <a class="btn" href="login.html">
+            Create account
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </form>
+
+        <!-- Switch link between pages -->
+        <p class="switch-link">
+          Already have an account? <a href="login.html">Log in</a>
+        </p>
+
+        <p class="form-note">
+          Visual prototype only. Nothing is sent, saved, or authenticated.
+        </p>
+
+        <!-- Navigation links between pages -->
+        <nav class="page-links" aria-label="Site pages">
+          <a href="signup.html" aria-current="page">Sign up</a>
+          <a href="login.html">Log in</a>
+          <a href="dashboard.html">Dashboard</a>
+        </nav>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Optional progressive enhancement. Page works fully without it.
+       Adds a show/hide toggle on password fields; no security value. -->
+  <script src="script.js" defer></script>
+</body>
+</html>

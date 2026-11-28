@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  CampusKey — DASHBOARD PAGE (visual prototype)
+  ----------------------------------------------------------------------------
+  * Simple dashboard DESIGN shown after login. Works as plain HTML + CSS.
+  * Optional script.js (loaded below) adds nothing essential here.
+  * No backend, no database.
+  * IMPORTANT SECURITY NOTE:
+    In this prototype ANYONE can open dashboard.html directly. There is no
+    login check, no session, and no authorization. The sample data below is
+    not real. A real app must verify a session on the server before sending
+    this page. See README.md.
+
+  HOW TO OPEN LOCALLY
+    Double-click this file, or run:  open dashboard.html       (macOS)
+                                     start dashboard.html      (Windows)
+                                     xdg-open dashboard.html   (Linux)
+    Keep this file in the same folder as styles.css, signup.html, login.html.
+
+  "Log out" links back to login.html; it does not end a real session.
+  ============================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CampusKey dashboard — visual prototype. Not protected; a real backend is required for security.">
+  <title>Dashboard · CampusKey</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============================= TOP BAR ============================= -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="dashboard.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 3 4.5 6v5.2c0 4.6 3.2 8.9 7.5 9.8 4.3-.9 7.5-5.2 7.5-9.8V6L12 3Z"/>
+            <path d="m8.8 12 2.1 2.1 4.3-4.3"/>
+          </svg>
+        </span>
+        <span class="brand-name">CampusKey</span>
+      </a>
+
+      <!-- Navigation between pages + in-page anchors -->
+      <nav class="topnav" aria-label="Dashboard sections">
+        <a href="dashboard.html" aria-current="page">Overview</a>
+        <a href="#week-title">Schedule</a>
+        <a href="#profile-title">Profile</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <a class="user-chip" href="#profile-title" aria-label="View your account details">
+          <span class="avatar" aria-hidden="true">AM</span>
+          <span>Alex Morgan</span>
+        </a>
+        <!-- Visual "log out" link. In a real app this would POST to /logout
+             and end the server-side session; here it just navigates. -->
+        <a class="logout-link" href="login.html">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>
+          </svg>
+          Log out
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard" id="main">
+
+    <!-- ========================= PAGE HEADER ========================== -->
+    <section class="dashboard-header" aria-labelledby="dash-title">
+      <div>
+        <p class="eyebrow">Fall term · Week 12</p>
+        <h1 id="dash-title">Welcome back, Alex.</h1>
+        <p>Sample data only. This page is a visual prototype and is not protected.</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn--ghost btn--compact" href="#week-title">View calendar</a>
+        <a class="btn btn--compact" href="#profile-title">View profile</a>
+      </div>
+    </section>
+
+    <!-- ============== EXAMPLE SUCCESS MESSAGE (styling only) =========== -->
+    <div class="message message--success banner" role="status">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.3 2.3 4.7-4.7"/>
+      </svg>
+      <div><strong>Example success message</strong><p>You're viewing the dashboard preview. (Not a real login.)</p></div>
+    </div>
+
+    <!-- ========================= SUMMARY CARDS ========================= -->
+    <section class="stats" aria-label="Sample semester summary">
+      <article class="stat-card">
+        <span class="stat-icon stat-icon--indigo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2.5Z"/><path d="M8 7h7"/><path d="M8 11h5"/></svg>
+        </span>
+        <div><strong>5</strong><span class="label">Active courses</span></div>
+        <span class="stat-trend stat-trend--up">On track</span>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-icon stat-icon--amber" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+        </span>
+        <div><strong>3</strong><span class="label">Assignments due</span></div>
+        <span class="stat-trend stat-trend--warn">This week</span>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-icon stat-icon--teal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
+        </span>
+        <div><strong>4</strong><span class="label">New messages</span></div>
+        <span class="stat-trend stat-trend--info">Study group</span>
+      </article>
+    </section>
+
+    <div class="dashboard-grid">
+
+      <!-- ========================= WEEKLY SCHEDULE ==================== -->
+      <section class="panel" id="week-title" aria-labelledby="week-heading">
+        <div class="panel__head">
+          <h2 id="week-heading">This week</h2>
+          <span class="panel__meta">Sample schedule</span>
+        </div>
+        <div class="panel__body">
+          <ul class="schedule-list">
+            <li class="schedule-item">
+              <span class="time-box"><strong>09</strong><small>00</small></span>
+              <div class="schedule-copy"><strong>Data Structures</strong><span>Lecture · Room 204 · Prof. Chen</span></div>
+              <span class="status-pill status-pill--now">Now</span>
+            </li>
+            <li class="schedule-item">
+              <span class="time-box"><strong>11</strong><small>30</small></span>
+              <div class="schedule-copy"><strong>Design Studio</strong><span>Workshop · Lab 3 · Prof. Rivera</span></div>
+              <span class="status-pill status-pill--next">Next</span>
+            </li>
+            <li class="schedule-item">
+              <span class="time-box"><strong>14</strong><small>00</small></span>
+              <div class="schedule-copy"><strong>Study group</strong><span>Library · Group B · 4 people</span></div>
+              <span class="status-pill status-pill--later">Later</span>
+            </li>
+            <li class="schedule-item">
+              <span class="time-box"><strong>16</strong><small>30</small></span>
+              <div class="schedule-copy"><strong>Web Basics</strong><span>Lab · Online · Prof. Okafor</span></div>
+              <span class="status-pill status-pill--later">Later</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================= SIDE COLUMN ==================== -->
+      <aside class="side-stack">
+
+        <!-- Account details -->
+        <section class="panel" id="profile-title" aria-labelledby="profile-heading">
+          <div class="panel__head">
+            <h2 id="profile-heading">Account details</h2>
+            <span class="panel__meta">Sample</span>
+          </div>
+          <div class="panel__body">
+            <dl class="account-list">
+              <div class="account-row"><dt>Name</dt><dd>Alex Morgan</dd></div>
+              <div class="account-row"><dt>Email</dt><dd>alex@example.com</dd></div>
+              <div class="account-row"><dt>Member since</dt><dd>Jan 12, 2026</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <!-- Security note: be honest about what a prototype is -->
+        <section class="security-card" aria-labelledby="security-title">
+          <h2 id="security-title">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4.5 6v5.2c0 4.6 3.2 8.9 7.5 9.8 4.3-.9 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="M12 9v3"/><path d="M12 16h.01"/></svg>
+            Security in this prototype
+          </h2>
+          <p>
+            This page is <strong>not protected</strong>. Anyone can open it
+            directly. A real app would verify a session on the server, use
+            HTTPS, hashed passwords, secure cookies, CSRF protection, rate
+            limiting, and authorization checks. This is a design preview only.
+          </p>
+        </section>
+
+      </aside>
+    </div>
+
+    <!-- =============================== FOOTER =========================== -->
+    <footer class="site-footer">
+      <p>CampusKey · HTML &amp; CSS student prototype</p>
+      <nav aria-label="Dashboard links">
+        <a href="signup.html">Sign up</a>
+        <a href="login.html">Log in</a>
+        <a href="dashboard.html" aria-current="page">Dashboard</a>
+      </nav>
+    </footer>
+
+  </main>
+
+  <!-- Optional progressive enhancement. Page works fully without it.
+       Harmless on this page; no security value. -->
+  <script src="script.js" defer></script>
+</body>
+</html>
